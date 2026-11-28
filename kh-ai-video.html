@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KH AI VIDEO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7ff;color:#172b4d;font-family:Arial,sans-serif}
+header{background:#1769e8;color:white;padding:22px;border-radius:0 0 22px 22px}
+header h2{margin:0 0 8px}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:white;padding:18px;border-radius:16px;margin:15px 0;box-shadow:0 3px 12px #0000000d}
+h3{margin-top:0;color:#1769e8}
+label{display:block;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd8ed;border-radius:10px;font-size:15px;background:white}
+textarea{min-height:100px}
+button{border:0;border-radius:10px;padding:13px;background:#1769e8;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.full{width:100%;margin-top:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{flex:1;font-size:13px}
+.secondary{background:#e5efff;color:#1769e8}
+#status{color:#1769e8;margin-top:12px}
+footer{text-align:center;padding:25px;color:#71809b}
+</style>
+</head>
+<body>
+<header>
+<h2>🎬 KH AI VIDEO</h2>
+<p>AI Video Creator | မြန်မာ + English</p>
+</header>
+<main>
+<div class="card">
+<h3>Welcome to KH AI VIDEO</h3>
+<p>သင့်စိတ်ကူးတွေကို ဗီဒီယိုအဖြစ် ဖန်တီးလိုက်ပါ။</p>
+<div class="tabs">
+<button onclick="setLang('my')">မြန်မာ</button>
+<button class="secondary" onclick="setLang('en')">English</button>
+</div>
+</div>
+
+<div class="card">
+<h3 id="heading">🎥 AI Video Creator</h3>
+<label id="promptLabel">ဗီဒီယိုအကြောင်းအရာ ရေးပါ</label>
+<textarea id="prompt" placeholder="ဥပမာ - အချစ်ဇာတ်လမ်းတစ်ပုဒ်..."></textarea>
+
+<label>📷 Image Upload</label>
+<input type="file" id="image" accept="image/*">
+
+<label>Video Ratio</label>
+<select id="ratio">
+<option>9:16 (TikTok / Shorts)</option>
+<option>16:9 (YouTube)</option>
+<option>1:1 (Square)</option>
+</select>
+
+<label>Video Duration</label>
+<select id="duration">
+<option>5 Seconds</option>
+<option>10 Seconds</option>
+<option>30 Seconds</option>
+</select>
+
+<label>🎙️ Voice</label>
+<select id="voice">
+<option>Myanmar Voice</option>
+<option>English Voice</option>
+<option>No Voice</option>
+</select>
+
+<button class="full" onclick="createVideo()">✨ Generate Video</button>
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h3>🎞️ My Videos</h3>
+<p>သင်ဖန်တီးထားသော ဗီဒီယိုများကို ဒီနေရာတွင် ကြည့်ရှုနိုင်ပါမည်။</p>
+</div>
+
+<div class="card">
+<h3>👤 Profile</h3>
+<p>KH AI VIDEO Account</p>
+<p>Version 1.0</p>
+</div>
+</main>
+<footer>© 2026 KH AI VIDEO</footer>
+
+<script>
+function setLang(lang){
+if(lang==='en'){
+document.getElementById('heading').innerText='🎥 AI Video Creator';
+document.getElementById('promptLabel').innerText='Enter your video idea';
+document.getElementById('prompt').placeholder='Write your video story...';
+}else{
+document.getElementById('heading').innerText='🎥 AI Video Creator';
+document.getElementById('promptLabel').innerText='ဗီဒီယိုအကြောင်းအရာ ရေးပါ';
+document.getElementById('prompt').placeholder='ဥပမာ - အချစ်ဇာတ်လမ်းတစ်ပုဒ်...';
+}
+}
+function createVideo(){
+const p=document.getElementById('prompt').value;
+if(!p){
+alert('ဗီဒီယိုအကြောင်းအရာ ရေးပေးပါ။');
+return;
+}
+document.getElementById('status').innerText=
+'သင့်စိတ်ကူးကို လက်ခံရရှိပါပြီ။ AI Video API ချိတ်ဆက်ရန် လိုအပ်ပါသည်။';
+}
+</script>
+</body>
+</html>
